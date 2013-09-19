@@ -1,5 +1,4 @@
 == Introduction ==
-
 Subagent Shell is the complete implementation of agent written in perl.
 It's provides a simple interface to extend functionality and allow to define a function or execute arbitrary command and provide it's results via SNMP
 
@@ -22,7 +21,6 @@ Than start subagent:
 {{{
 /sbin/service subagent-shell start
 }}}
-
 
 == List of functions in the current stable release ==
 | **Function name** | **Description** | **Parameters** |
