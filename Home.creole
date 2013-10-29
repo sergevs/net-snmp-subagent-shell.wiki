@@ -159,19 +159,19 @@ SUBAGENT-SHELL-OSINFO MODULE-IDENTITY
 END
 }}}
 
-For complete examples see MIB files in /etc/snmp/subagent/mibs
+For complete examples see MIB files in /etc/snmp/subagent-shell/mibs
 
 === Function configuration ===
 there are several patterns where subagent loading functions configuration.
 these configuration files will be loaded on all hosts
 
 {{{
-/etc/snmp/subagent/subagent-shell*-conf.xml
+/etc/snmp/subagent-shell/subagent-shell*-conf.xml
 }}}
 these configuration files will be only loaded on matched hostnames:
 
 {{{
-/etc/snmp/subagent/conf.d/<hostname>*-conf.xml
+/etc/snmp/subagent-shell/conf.d/<hostname>*-conf.xml
 }}}
 
 a sample of function configuration file:
@@ -194,6 +194,6 @@ the command run all configured functions and prints complete MIB tree in the out
 see also:
 {{{
 /usr/bin/subagent-shell -h
-cat /etc/snmp/subagent/subagent-shell-conf.xml
-cat /etc/snmp/subagent/subagent-shell-functions-conf.xml
+cat /etc/snmp/subagent-shell/subagent-shell-conf.xml
+cat /etc/snmp/subagent-shell/subagent-shell-functions-conf.xml
 }}}
