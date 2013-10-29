@@ -21,7 +21,7 @@ agentxperms 770 770 daemon users
 
 Than start subagent:
 {{{
-/sbin/service subagent-shell start
+/etc/init.d/subagent-shell start
 }}}
 
 == List of functions in the current stable release ==
