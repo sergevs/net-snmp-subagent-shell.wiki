@@ -39,7 +39,7 @@ Than start subagent:
 | mailqMIB | Parses output of **mailq** command | |
 | vmstatMIB | **vmstat -s** summary | |
 | pingStatMIB | ICMP host reachability using **ping**  |  **host** - the host to ping, **count** - number of echo requests (default 10 ), **options** - other ping options |
-| diskStatsMIB | iostat statistic from /proc/diskstats | **command**  - optional command for /proc/diskstats file|
+| diskStatsMIB | iostat statistic from **/proc/diskstats** | **command**  - optional command for /proc/diskstats file|
 
 == A Sample ==
 Here is a sample output of snmpwalk:
