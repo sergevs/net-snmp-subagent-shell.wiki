@@ -4,7 +4,7 @@ It's provides a simple interface to extend functionality and allow to define a f
 
 == Install ==
 The easiest way is to install from a package:
-# [[Redhat package|https://github.com/sergevs/net-snmp-subagent-shell/releases/download/2.1.2.1/net-snmp-subagent-shell-2.1.2.1-ssv1.el5.noarch.rpm]]
+# [[Redhat package|hhttps://github.com/sergevs/net-snmp-subagent-shell/releases/download/2.1.3.1/net-snmp-subagent-shell-2.1.3.1-ssv1.el5.noarch.rpm]]
 # [[Debian package|https://github.com/sergevs/net-snmp-subagent-shell/releases/download/2.1.2.1/subagent-shell_2.1.2.1_all.deb]]
 
 Ensure that snmpd configured to allow all MIBs. A minimal configuration of snmpd.conf looks like:
