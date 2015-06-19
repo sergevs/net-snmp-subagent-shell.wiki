@@ -5,6 +5,7 @@ It's provides a simple interface to extend functionality and allow to define a f
 == Install ==
 The easiest way is to install from a package:
 [[Latest release packages|https://github.com/sergevs/net-snmp-subagent-shell/releases/latest]]
+
 see INSTALL file to install from distribution tar ball.
 
 Ensure that snmpd configured to allow all MIBs. A minimal configuration of snmpd.conf looks like:
