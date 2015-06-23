@@ -2,7 +2,7 @@
 Subagent Shell is the complete implementation of agent written in perl.
 It's provides a simple interface to extend functionality and allow to define a function or execute arbitrary command and provide it's results via SNMP
 
-== Docker Demo image ==
+== Docker demo image ==
 if you have docker, you can run demo image and overview the features:
 {{{
 docker run -it --rm sergevs42/net-snmp-subagent-shell
