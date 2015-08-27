@@ -51,7 +51,7 @@ Than start subagent:
 == A Sample ==
 Here is a sample output of snmpwalk:
 {{{
-snmpwalk  -v2c  -M+/etc/snmp/subagent/mibs -mALL -c public localhost SUBAGENT-SHELL
+snmpwalk  -v2c  -M+/etc/snmp/subagent-shell/mibs -mALL -c public localhost SUBAGENT-SHELL
 SUBAGENT-SHELL-MIB::ssFunctionsCount = INTEGER: 6
 SUBAGENT-SHELL-MIB::ssFunctionsSuccessCount = INTEGER: 6
 SUBAGENT-SHELL-MIB::ssFunctionsFailedCount = INTEGER: 0
