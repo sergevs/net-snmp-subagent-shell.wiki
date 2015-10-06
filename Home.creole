@@ -2,7 +2,7 @@
 Subagent Shell is the complete implementation of agent written in perl.
 It's provides a simple interface to extend functionality and allow to define a function or execute arbitrary command and provide it's results via SNMP
 
-The main goal of the project is to provide any data required for a monitoring system. As an instance integration with [[Zenoss|http://www.zenoss.org]] is available at [[ZenPacks.ssv.SubagentShell|https://github.com/sergevs/ZenPacks.ssv.SubagentShell/wiki]] 
+The main goal of the project is to provide any data required for a monitoring system using net-snmp snmpd service. As an instance integration with [[Zenoss|http://www.zenoss.org]] is available at [[ZenPacks.ssv.SubagentShell|https://github.com/sergevs/ZenPacks.ssv.SubagentShell/wiki]] 
 
 == Docker demo image ==
 if you have docker, you can run demo image and overview the features:
