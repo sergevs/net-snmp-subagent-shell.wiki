@@ -131,10 +131,12 @@ sub someFunctionMIB {
   return $r;                                # return command or function execution code, 0 success
 }
 }}}
-**IMPORTANT** 
+
+====IMPORTANT====
 when **use_fork** is not configured or not set to **yes**, all commands have to be reliable and executes in definitive period of time say less than 10 sec and have time out.
-you can use system $config->{'cmd_timeout'} variable ( default 10 sec ) or define your own timeout
+you can use system $config->{'cmd_timeout'} variable ( default 10 sec ) or define your own timeout.
 **There is no internal error handling for executed commands so please code a function carefully**
+
 when **use_fork** is set to **yes** each function executes in separate process and killed in the case cmd_timeout exceeds.
 For complete examples see /etc/snmp/subagent/subagent-shell-base.functions
 
