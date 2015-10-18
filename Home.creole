@@ -4,6 +4,51 @@ It's provides a simple interface to extend functionality and allow to define a f
 
 The main goal of the project is to provide any data required for a monitoring system using [[net-snmp|http://www.net-snmp.org]] snmpd service. As an instance integration with [[Zenoss|http://www.zenoss.org]] is available at [[ZenPacks.ssv.SubagentShell|https://github.com/sergevs/ZenPacks.ssv.SubagentShell/wiki]] 
 
+== A Sample ==
+Here is a sample output of snmpwalk:
+{{{
+snmpwalk  -v2c  -M+/etc/snmp/subagent-shell/mibs -mALL -c public localhost SUBAGENT-SHELL
+SUBAGENT-SHELL-MIB::ssFunctionsCount = INTEGER: 6
+SUBAGENT-SHELL-MIB::ssFunctionsSuccessCount = INTEGER: 6
+SUBAGENT-SHELL-MIB::ssFunctionsFailedCount = INTEGER: 0
+SUBAGENT-SHELL-MIB::ssTimeStamp = STRING: "29-Aug-2013 17:17:50 (1377782270)"
+SUBAGENT-SHELL-MIB::ssTotalExecTime = STRING: "0.364"
+SUBAGENT-SHELL-NTP-SYNCSTATUS-MIB::ntpSyncStatus = STRING: "-0.002"
+SUBAGENT-SHELL-NTP-SYNCSTATUS-MIB::ntpSyncServer = STRING: "ntp"
+SUBAGENT-SHELL-NTP-SYNCSTATUS-MIB::ntpSyncFuncExecTime = STRING: "0.321"
+SUBAGENT-SHELL-NTP-SYNCSTATUS-MIB::ntpSyncExecStatus = INTEGER: 0
+SUBAGENT-SHELL-PROC-STAT-MIB::procTotal = Gauge32: 346
+SUBAGENT-SHELL-PROC-STAT-MIB::procRunning = Gauge32: 1
+SUBAGENT-SHELL-PROC-STAT-MIB::procSleeping = Gauge32: 345
+SUBAGENT-SHELL-PROC-STAT-MIB::procStopped = Gauge32: 0
+SUBAGENT-SHELL-PROC-STAT-MIB::procZombie = Gauge32: 0
+SUBAGENT-SHELL-PROC-STAT-MIB::procUninterruptible = Gauge32: 0
+SUBAGENT-SHELL-PROC-STAT-MIB::procVirtualMemory.1 = INTEGER: 10372
+SUBAGENT-SHELL-PROC-STAT-MIB::procVirtualMemory.2 = INTEGER: 0
+...
+SUBAGENT-SHELL-PROC-STAT-MIB::procOpenFdCount.1 = Gauge32: 1
+SUBAGENT-SHELL-PROC-STAT-MIB::procOpenFdCount.2 = Gauge32: 0
+SUBAGENT-SHELL-PROC-STAT-MIB::procOpenFdCount.3 = Gauge32: 0
+...
+SUBAGENT-SHELL-IP-CONNTRACK-MIB::ip-conntrackLoaded = INTEGER: true(1)
+SUBAGENT-SHELL-IP-CONNTRACK-MIB::ip-conntrackCount = Gauge32: 600
+SUBAGENT-SHELL-IP-CONNTRACK-MIB::ip-conntrackMax = Gauge32: 65536
+SUBAGENT-SHELL-IP-CONNTRACK-MIB::ip-conntrackUsage = Gauge32: 1
+SUBAGENT-SHELL-IP-CONNTRACK-MIB::ip-conntrackFuncExecTime = STRING: "0.004"
+SUBAGENT-SHELL-IP-CONNTRACK-MIB::ip-conntrackExecStatus = INTEGER: 0
+SUBAGENT-SHELL-OSINFO-MIB::osinfoRelease = STRING: "CentOS release 5.9 (Final) 2.6.18-348.3.1.el5 x86_64"
+SUBAGENT-SHELL-OSINFO-MIB::osinfoSoftwareLastChange = STRING: "1377781734"
+SUBAGENT-SHELL-LAST-LOGINS-MIB::loggedInUsersCount = Gauge32: 7
+...
+SUBAGENT-SHELL-VMSTAT-MIB::vmstatPswpin = Counter64: 53
+SUBAGENT-SHELL-VMSTAT-MIB::vmstatPswpout = Counter64: 1586692
+SUBAGENT-SHELL-VMSTAT-MIB::vmstatInterrupts = Counter64: 1101433585
+SUBAGENT-SHELL-VMSTAT-MIB::vmstatCntxSwitches = Counter64: 1435055903
+SUBAGENT-SHELL-VMSTAT-MIB::vmstatFuncExecTime = STRING: "0.003"
+SUBAGENT-SHELL-VMSTAT-MIB::vmstatExecStatus = INTEGER: 0
+
+}}}
+
 == Docker demo image ==
 if you have docker, you can run demo image and overview the features:
 {{{
@@ -50,50 +95,7 @@ Than start subagent:
 | pingStatMIB | ICMP host reachability using **ping**  |  **host** - the host to ping, **count** - number of echo requests (default 10 ), **options** - other ping options |
 | diskStatsMIB | iostat statistic from **/proc/diskstats** | **command**  - optional command for /proc/diskstats file|
 
-== A Sample ==
-Here is a sample output of snmpwalk:
-{{{
-snmpwalk  -v2c  -M+/etc/snmp/subagent-shell/mibs -mALL -c public localhost SUBAGENT-SHELL
-SUBAGENT-SHELL-MIB::ssFunctionsCount = INTEGER: 6
-SUBAGENT-SHELL-MIB::ssFunctionsSuccessCount = INTEGER: 6
-SUBAGENT-SHELL-MIB::ssFunctionsFailedCount = INTEGER: 0
-SUBAGENT-SHELL-MIB::ssTimeStamp = STRING: "29-Aug-2013 17:17:50 (1377782270)"
-SUBAGENT-SHELL-MIB::ssTotalExecTime = STRING: "0.364"
-SUBAGENT-SHELL-NTP-SYNCSTATUS-MIB::ntpSyncStatus = STRING: "-0.002"
-SUBAGENT-SHELL-NTP-SYNCSTATUS-MIB::ntpSyncServer = STRING: "ntp"
-SUBAGENT-SHELL-NTP-SYNCSTATUS-MIB::ntpSyncFuncExecTime = STRING: "0.321"
-SUBAGENT-SHELL-NTP-SYNCSTATUS-MIB::ntpSyncExecStatus = INTEGER: 0
-SUBAGENT-SHELL-PROC-STAT-MIB::procTotal = Gauge32: 346
-SUBAGENT-SHELL-PROC-STAT-MIB::procRunning = Gauge32: 1
-SUBAGENT-SHELL-PROC-STAT-MIB::procSleeping = Gauge32: 345
-SUBAGENT-SHELL-PROC-STAT-MIB::procStopped = Gauge32: 0
-SUBAGENT-SHELL-PROC-STAT-MIB::procZombie = Gauge32: 0
-SUBAGENT-SHELL-PROC-STAT-MIB::procUninterruptible = Gauge32: 0
-SUBAGENT-SHELL-PROC-STAT-MIB::procVirtualMemory.1 = INTEGER: 10372
-SUBAGENT-SHELL-PROC-STAT-MIB::procVirtualMemory.2 = INTEGER: 0
-...
-SUBAGENT-SHELL-PROC-STAT-MIB::procOpenFdCount.1 = Gauge32: 1
-SUBAGENT-SHELL-PROC-STAT-MIB::procOpenFdCount.2 = Gauge32: 0
-SUBAGENT-SHELL-PROC-STAT-MIB::procOpenFdCount.3 = Gauge32: 0
-...
-SUBAGENT-SHELL-IP-CONNTRACK-MIB::ip-conntrackLoaded = INTEGER: true(1)
-SUBAGENT-SHELL-IP-CONNTRACK-MIB::ip-conntrackCount = Gauge32: 600
-SUBAGENT-SHELL-IP-CONNTRACK-MIB::ip-conntrackMax = Gauge32: 65536
-SUBAGENT-SHELL-IP-CONNTRACK-MIB::ip-conntrackUsage = Gauge32: 1
-SUBAGENT-SHELL-IP-CONNTRACK-MIB::ip-conntrackFuncExecTime = STRING: "0.004"
-SUBAGENT-SHELL-IP-CONNTRACK-MIB::ip-conntrackExecStatus = INTEGER: 0
-SUBAGENT-SHELL-OSINFO-MIB::osinfoRelease = STRING: "CentOS release 5.9 (Final) 2.6.18-348.3.1.el5 x86_64"
-SUBAGENT-SHELL-OSINFO-MIB::osinfoSoftwareLastChange = STRING: "1377781734"
-SUBAGENT-SHELL-LAST-LOGINS-MIB::loggedInUsersCount = Gauge32: 7
-...
-SUBAGENT-SHELL-VMSTAT-MIB::vmstatPswpin = Counter64: 53
-SUBAGENT-SHELL-VMSTAT-MIB::vmstatPswpout = Counter64: 1586692
-SUBAGENT-SHELL-VMSTAT-MIB::vmstatInterrupts = Counter64: 1101433585
-SUBAGENT-SHELL-VMSTAT-MIB::vmstatCntxSwitches = Counter64: 1435055903
-SUBAGENT-SHELL-VMSTAT-MIB::vmstatFuncExecTime = STRING: "0.003"
-SUBAGENT-SHELL-VMSTAT-MIB::vmstatExecStatus = INTEGER: 0
 
-}}}
 == Extending functionality ==
 
 required components:
