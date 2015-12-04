@@ -1,8 +1,37 @@
-== Introduction ==
+== Overview ==
 Subagent Shell is the complete implementation of agent written in perl.
 It's provides a simple interface to extend functionality and allow to define a function or execute arbitrary command and provide it's results via SNMP
 
 The main goal of the project is to provide any data required for a monitoring system using [[net-snmp|http://www.net-snmp.org]] snmpd service. As an instance integration with [[Zenoss|http://www.zenoss.org]] is available at [[ZenPacks.ssv.SubagentShell|https://github.com/sergevs/ZenPacks.ssv.SubagentShell/wiki]] 
+
+== Install ==
+The easiest way is to install from a package:
+[[Latest release packages|https://github.com/sergevs/net-snmp-subagent-shell/releases/latest]]
+
+see [[INSTALL|../INSTALL]] file to install from distribution tar ball.
+
+Ensure that snmpd configured to allow all MIBs. A minimal configuration of snmpd.conf looks like:
+{{{
+com2sec         notConfigUser  default       public
+group           notConfigGroup v1            notConfigUser
+group           notConfigGroup v2c           notConfigUser
+access          notConfigGroup ""            any  noauth exact systemview none none
+
+view            systemview     included      .1
+master  agentx
+agentxperms 770 770 daemon users
+}}}
+
+Than start subagent:
+{{{
+/etc/init.d/subagent-shell start
+}}}
+
+== Docker demo image ==
+if you have docker, you can run demo image and overview the features:
+{{{
+docker run -it --rm sergevs42/net-snmp-subagent-shell
+}}}
 
 == A Sample ==
 Here is a sample output of snmpwalk:
@@ -47,35 +76,6 @@ SUBAGENT-SHELL-VMSTAT-MIB::vmstatCntxSwitches = Counter64: 1435055903
 SUBAGENT-SHELL-VMSTAT-MIB::vmstatFuncExecTime = STRING: "0.003"
 SUBAGENT-SHELL-VMSTAT-MIB::vmstatExecStatus = INTEGER: 0
 
-}}}
-
-== Docker demo image ==
-if you have docker, you can run demo image and overview the features:
-{{{
-docker run -it --rm sergevs42/net-snmp-subagent-shell
-}}}
-
-== Install ==
-The easiest way is to install from a package:
-[[Latest release packages|https://github.com/sergevs/net-snmp-subagent-shell/releases/latest]]
-
-see INSTALL file to install from distribution tar ball.
-
-Ensure that snmpd configured to allow all MIBs. A minimal configuration of snmpd.conf looks like:
-{{{
-com2sec         notConfigUser  default       public
-group           notConfigGroup v1            notConfigUser
-group           notConfigGroup v2c           notConfigUser
-access          notConfigGroup ""            any  noauth exact systemview none none
-
-view            systemview     included      .1
-master  agentx
-agentxperms 770 770 daemon users
-}}}
-
-Than start subagent:
-{{{
-/etc/init.d/subagent-shell start
 }}}
 
 == List of functions in the current stable release ==
