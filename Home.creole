@@ -24,7 +24,7 @@ agentxperms 770 770 daemon users
 
 Than start subagent:
 {{{
-/etc/init.d/subagent-shell start
+service subagent-shell start
 }}}
 
 == Docker demo image ==
