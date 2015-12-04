@@ -8,7 +8,7 @@ The main goal of the project is to provide any data required for a monitoring sy
 The easiest way is to install from a package:
 [[Latest release packages|https://github.com/sergevs/net-snmp-subagent-shell/releases/latest]]
 
-see [[INSTALL|../INSTALL]] file to install from distribution tar ball.
+see [[INSTALL|https://github.com/sergevs/net-snmp-subagent-shell/blob/master/INSTALL]] file to install from distribution tar ball.
 
 Ensure that snmpd configured to allow all MIBs. A minimal configuration of snmpd.conf looks like:
 {{{
