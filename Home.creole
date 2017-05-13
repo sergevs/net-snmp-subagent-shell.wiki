@@ -81,6 +81,7 @@ SUBAGENT-SHELL-VMSTAT-MIB::vmstatExecStatus = INTEGER: 0
 == List of functions in the current stable release ==
 | **Function name** | **Description** | **Parameters** |
 | apacheStatusMIB | Parses apache server status |  **status_url** - url of apache status, **description** - optional description |
+| nginxStatusMIB | Parses nginx server status |  **status_url** - url of nginx status, **description** - optional description |
 | httpResponseMIB | Request an url using curl and provides statistic | **curl** -url with optional args, **match** - a regexp to match content of url, **description** - optional description, **monitoringTemplate** - optional string which can be used for a monitoring system |
 | ntpSyncMIB | Status of time syncronization with a ntp server | **server**  - the server to check the time |
 | procCountMIB | Summary of processes by status | **extendedInfo [on {{{|}}}off]** additional processes info: virtual memory size and open file descriptors. On by default |
